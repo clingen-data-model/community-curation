@@ -104,8 +104,8 @@ class AssignmentsReportTest extends TestCase
                 'survey_completion_date' => $this->date->format('Y-m-d H:i:s'),
                 'curation_activity_id' => $this->curationActivities->get(3)->id,
                 'curation_activity' => $this->curationActivities->get(3)->name,
-                'training_completion_date' => $this->date,
-                'attestation_date' => $this->date,
+                'training_completion_date' => $this->date->format('Y-m-d'),
+                'attestation_date' => $this->date->format('Y-m-d'),
                 'assigned_curation_group' => $this->curationGroups->get(3)->first()->name
                                             .",\n"
                                             .$this->curationGroups->get(3)->last()->name,
@@ -177,6 +177,54 @@ class AssignmentsReportTest extends TestCase
         $this->assertNotNull($row);
         $this->assertEquals($this->genes->first()->symbol, $row['assigned_gene']);
         $this->assertEquals(array_keys($report->get('all')->first()), array_keys($row));
+    }
+
+    /**
+     * @test
+     */
+    public function assignments_to_deleted_curation_activities_are_excluded()
+    {
+        $vol = factory(User::class)->states('volunteer', 'comprehensive')->create();
+        $assign = fn ($caId) => \App\Assignment::create([
+            'user_id' => $vol->id,
+            'assignable_type' => CurationActivity::class,
+            'assignable_id' => $caId,
+            'assignment_status_id' => config('project.assignment-statuses.assigned'),
+        ]);
+        $assign(3);
+        $assign(1);
+        $assign(999999);
+        $this->curationActivities->get(1)->delete();
+
+        $report = app()->make(AssignmentReportGenerator::class)->generate([]);
+
+        $rows = $report->get('all')->where('email', $vol->email)->values();
+        $this->assertCount(1, $rows);
+        $this->assertEquals(3, $rows->first()['curation_activity_id']);
+        $this->assertEquals(1, $rows->first()['ca_assignments']);
+        $this->assertNull($report->get('unassigned')->firstWhere('email', $vol->email));
+    }
+
+    /**
+     * @test
+     */
+    public function volunteer_with_only_deleted_curation_activity_is_unassigned()
+    {
+        $vol = factory(User::class)->states('volunteer', 'comprehensive')->create();
+        \App\Assignment::create([
+            'user_id' => $vol->id,
+            'assignable_type' => CurationActivity::class,
+            'assignable_id' => 1,
+            'assignment_status_id' => config('project.assignment-statuses.assigned'),
+        ]);
+        $this->curationActivities->get(1)->delete();
+
+        $report = app()->make(AssignmentReportGenerator::class)->generate([]);
+
+        $row = $report->get('unassigned')->firstWhere('email', $vol->email);
+        $this->assertNotNull($row);
+        $this->assertNull($row['curation_activity_id']);
+        $this->assertEquals(0, $row['ca_assignments']);
     }
 
     /**
