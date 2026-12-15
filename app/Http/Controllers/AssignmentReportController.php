@@ -24,7 +24,11 @@ class AssignmentReportController extends Controller
 
         $this->writer
             ->setPath($filePath)
-            ->writeData($this->generator->generate($request->all()));
+            ->writeRows(
+                $this->generator->streamRows($request->all()),
+                $this->generator->curationActivitySheetNames()
+            )
+            ->closeWriter();
 
         return response()
             ->download($filePath)
