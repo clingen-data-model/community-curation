@@ -2,11 +2,8 @@
 
 namespace App\Services\Reports;
 
-use App\Actions\ApplicationReportRowCreate;
-use App\Application;
 use App\ApplicationReportRow;
 use App\Contracts\ReportGenerator;
-use App\Country;
 use App\Services\Search\VolunteerSearchService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
@@ -14,14 +11,12 @@ use Illuminate\Support\LazyCollection;
 
 class ApplicationReportGenerator implements ReportGenerator
 {
-    protected $applicationQuestions;
     protected $volunteerSearchService;
     protected array $constraints = [];
 
     public function __construct(VolunteerSearchService $volunteerSearchService)
     {
         $this->volunteerSearchService = $volunteerSearchService;
-        $this->applicationQuestions = class_survey()::findBySlug('application1')->getQuestions();
     }
 
     public function generate($filterParams = []): Collection
