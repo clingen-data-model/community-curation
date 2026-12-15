@@ -7,6 +7,7 @@ use App\CurationGroup;
 use App\CurationActivity;
 use App\Contracts\ReportGenerator;
 use Illuminate\Support\Collection;
+use Illuminate\Support\LazyCollection;
 use App\Services\Search\VolunteerSearchService;
 
 class AssignmentReportGenerator implements ReportGenerator
@@ -21,30 +22,32 @@ class AssignmentReportGenerator implements ReportGenerator
 
     public function generate($filterParams = []): Collection
     {
-        $this->curationGroupNames = CurationGroup::orderBy('id')->pluck('name', 'id');
-        $volunteers = $this->getVolunteers($filterParams);
+        $allRows = $this->streamRows($filterParams)->collect();
 
-        $allRows = $volunteers->transform(function ($volunteer) {
-            return $this->convertToRow($volunteer);
-        })->flatten(1);
-
-        $data = collect([
-            'all' => $allRows,
-        ]);
-
-        $caSheets = CurationActivity::all()
-            ->keyBy('name')
-            ->transform(function ($ca) use ($allRows) {
-                return $allRows->filter(function ($row) use ($ca) {
-                    return $row['curation_activity_id'] == $ca->id;
-                });
-            });
-        $data = $data->merge($caSheets);
-        $data['unassigned'] = $allRows->filter(function ($item) {
-            return is_null($item['curation_activity_id']);
-        });
+        $data = collect(['all' => $allRows]);
+        foreach ($this->curationActivitySheetNames() as $name) {
+            $data[$name] = $allRows->where('curation_activity', $name);
+        }
+        $data['unassigned'] = $allRows->whereNull('curation_activity');
 
         return $data;
+    }
+
+    public function streamRows(array $filterParams = [], int $chunkSize = 500): LazyCollection
+    {
+        $this->curationGroupNames = CurationGroup::orderBy('id')->pluck('name', 'id');
+
+        return $this->searchService
+            ->buildQuery($this->queryParams($filterParams))
+            // Tie-breaker so offset paging is stable when sorted by a non-unique column.
+            ->orderBy('users.id')
+            ->lazy($chunkSize)
+            ->flatMap(fn ($volunteer) => $this->convertToRow($volunteer));
+    }
+
+    public function curationActivitySheetNames(): array
+    {
+        return CurationActivity::pluck('name')->all();
     }
 
     private function convertToRow($volunteer)
@@ -119,9 +122,9 @@ class AssignmentReportGenerator implements ReportGenerator
     }
 
 
-    private function getVolunteers($filterParams)
+    private function queryParams(array $filterParams): array
     {
-        $params = array_merge([
+        return array_merge([
             'with' => [
                 'country',
                 'volunteerStatus',
@@ -132,6 +135,5 @@ class AssignmentReportGenerator implements ReportGenerator
                 'application',
             ],
             ], $filterParams, ['for_report' => true]);
-        return $this->searchService->search($params);
     }
 }

@@ -17,26 +17,46 @@ class AssignmentReportWriter extends AbstractReportWriter implements ReportWrite
 
     public function writeData(Collection $data): static
     {
-        if (!$data['all']->isEmpty()) {
-            $sheet = $this->getCurrentSheet();
-            foreach ($data as $sheetName => $sheetData) {
-                if ($sheet->getName() !== 'Sheet1') {
-                    $sheet = $this->addNewSheetAndMakeItCurrent();
-                }
-                $sheet->setName($sheetName);
+        $this->writeRows($data['all'], $data->keys()->diff(['all', 'unassigned'])->values()->all());
+        $this->closeWriter();
 
-                $this->addRow($this->buildHeader($data['all']));
+        return $this;
+    }
 
-                foreach ($sheetData->toArray() as $rowData) {
-                    $row = $this->createRow($rowData);
-                    $this->addRow($row);
-                }
+    /**
+     * Sheets are filled in one pass so rows needn't be buffered per sheet.
+     */
+    public function writeRows(iterable $rows, array $caSheetNames): static
+    {
+        $sheets = null;
+        foreach ($rows as $row) {
+            $sheets ??= $this->initializeSheets($row, $caSheetNames);
 
+            $ca = $row['curation_activity'];
+            $targets = ['all', is_null($ca) ? 'unassigned' : (in_array($ca, $caSheetNames, true) ? $ca : null)];
+            foreach (array_filter($targets) as $name) {
+                $this->setCurrentSheet($sheets[$name]);
+                $this->addRow($this->createRow($row));
             }
         }
 
-        $this->getWriter()->close();
-
         return $this;
+    }
+
+    private function initializeSheets(array $firstRow, array $caSheetNames): array
+    {
+        $header = $this->buildHeader(collect([$firstRow]));
+        $sheets = [];
+        $sheet = $this->getCurrentSheet();
+        foreach (['all', ...$caSheetNames, 'unassigned'] as $name) {
+            if ($sheet->getName() !== 'Sheet1') {
+                $sheet = $this->addNewSheetAndMakeItCurrent();
+            }
+            $sheet->setName($name);
+            $this->addRow($header);
+            $sheets[$name] = $sheet;
+        }
+
+        return $sheets;
     }
 }
