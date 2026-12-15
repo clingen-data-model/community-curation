@@ -12,6 +12,7 @@ use App\Services\Search\VolunteerSearchService;
 class AssignmentReportGenerator implements ReportGenerator
 {
     protected $searchService;
+    private Collection $curationGroupNames;
 
     public function __construct(VolunteerSearchService $searchService)
     {
@@ -20,6 +21,7 @@ class AssignmentReportGenerator implements ReportGenerator
 
     public function generate($filterParams = []): Collection
     {
+        $this->curationGroupNames = CurationGroup::orderBy('id')->pluck('name', 'id');
         $volunteers = $this->getVolunteers($filterParams);
 
         $allRows = $volunteers->transform(function ($volunteer) {
@@ -74,9 +76,14 @@ class AssignmentReportGenerator implements ReportGenerator
             )]);
         }
 
+        // Avoids User::memberGroups, which queries once per call.
+        $memberCgs = $this->curationGroupNames
+            ->only((array) $volunteer->already_member_cgs)
+            ->join(', ');
+
         return $volunteer->assignments
             ->isCurationActivity()
-            ->transform(function ($assignment) use ($base, $volunteer) {
+            ->transform(function ($assignment) use ($base, $volunteer, $memberCgs) {
                 return array_merge(
                     $base,
                     [
@@ -102,7 +109,7 @@ class AssignmentReportGenerator implements ReportGenerator
                                                             ->pluck('assignable.name')
                                                             ->join(",\n"),
                             'already_clingen_member'    => $volunteer->already_clingen_member,
-                            'already_member_cgs'        => $volunteer->memberGroups->pluck('name')->join(', ')
+                            'already_member_cgs'        => $memberCgs
                         ]
                 );
             });
@@ -116,13 +123,12 @@ class AssignmentReportGenerator implements ReportGenerator
                 'country',
                 'volunteerStatus',
                 'assignments',
-                'assignments.status',
                 'assignments.userAptitudes',
                 'assignments.assignable',
                 'assignments.attestations',
                 'application',
             ],
-            ], $filterParams);
+            ], $filterParams, ['for_report' => true]);
         return $this->searchService->search($params);
     }
 }
