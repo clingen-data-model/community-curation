@@ -161,6 +161,27 @@ class AssignmentsReportTest extends TestCase
     /**
      * @test
      */
+    public function volunteer_without_curation_activity_is_unassigned_with_full_row()
+    {
+        $vol = factory(User::class)->states('volunteer', 'comprehensive')->create();
+        \App\Assignment::create([
+            'user_id' => $vol->id,
+            'assignable_type' => Gene::class,
+            'assignable_id' => $this->genes->first()->id,
+            'assignment_status_id' => config('project.assignment-statuses.assigned'),
+        ]);
+
+        $report = app()->make(AssignmentReportGenerator::class)->generate([]);
+
+        $row = $report->get('unassigned')->firstWhere('email', $vol->email);
+        $this->assertNotNull($row);
+        $this->assertEquals($this->genes->first()->symbol, $row['assigned_gene']);
+        $this->assertEquals(array_keys($report->get('all')->first()), array_keys($row));
+    }
+
+    /**
+     * @test
+     */
     public function first_sheet_of_report_has_all_volunteers()
     {
         $report = app()->make(AssignmentReportGenerator::class)->generate([]);

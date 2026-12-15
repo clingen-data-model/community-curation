@@ -63,7 +63,22 @@ class AssignmentReportGenerator implements ReportGenerator
             'survey_completion_date' => ($volunteer->application) ? $volunteer->application->finalized_at : null,
         ];
 
-        if ($volunteer->assignments->count() == 0) {
+        // Not tied to a curation activity, so these go on every row, including the unassigned one.
+        $volunteerFields = [
+            'assigned_gene'          => $volunteer->assignments
+                                        ->isType(Gene::class)
+                                        ->pluck('assignable.name')
+                                        ->join(",\n"),
+            'already_clingen_member' => $volunteer->already_clingen_member,
+            // Avoids User::memberGroups, which queries once per call.
+            'already_member_cgs'     => $this->curationGroupNames
+                                        ->only((array) $volunteer->already_member_cgs)
+                                        ->join(', '),
+        ];
+
+        $caAssignments = $volunteer->assignments->isCurationActivity();
+
+        if ($caAssignments->isEmpty()) {
             return collect([array_merge(
                 $base,
                 [
@@ -72,18 +87,13 @@ class AssignmentReportGenerator implements ReportGenerator
                     'training_completion_date' => null,
                     'attestation_date' => null,
                     'assigned_curation_group' => null,
-                ]
+                ],
+                $volunteerFields
             )]);
         }
 
-        // Avoids User::memberGroups, which queries once per call.
-        $memberCgs = $this->curationGroupNames
-            ->only((array) $volunteer->already_member_cgs)
-            ->join(', ');
-
-        return $volunteer->assignments
-            ->isCurationActivity()
-            ->transform(function ($assignment) use ($base, $volunteer, $memberCgs) {
+        return $caAssignments
+            ->transform(function ($assignment) use ($base, $volunteer, $volunteerFields) {
                 return array_merge(
                     $base,
                     [
@@ -102,15 +112,8 @@ class AssignmentReportGenerator implements ReportGenerator
                                                             })
                                                             ->pluck('assignable.name')
                                                             ->join(",\n"),
-                            'assigned_gene'             => $volunteer->assignments
-                                                            ->filter(function ($item) use ($assignment) {
-                                                                return $item->assignable_type == Gene::class;
-                                                            })
-                                                            ->pluck('assignable.name')
-                                                            ->join(",\n"),
-                            'already_clingen_member'    => $volunteer->already_clingen_member,
-                            'already_member_cgs'        => $memberCgs
-                        ]
+                    ],
+                    $volunteerFields
                 );
             });
     }
