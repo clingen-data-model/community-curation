@@ -5,11 +5,8 @@ namespace App\Services\Reports;
 use App\Contracts\ReportWriter;
 use OpenSpout\Common\Entity\Style\Style;
 use OpenSpout\Common\Entity\Row;
-use OpenSpout\Common\Entity\Cell;
 use OpenSpout\Writer\AbstractWriter;
-use Carbon\Carbon;
-use DateTime;
-use Illuminate\Support\Carbon as IlluminateCarbon;
+use DateTimeInterface;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
@@ -56,18 +53,12 @@ abstract class AbstractReportWriter implements ReportWriter
         return $this->writer;
     }
 
-    protected function createRow($data)
+    protected function createRow(array $data): Row
     {
-        return new Row(
-            collect($data)
-                ->transform(function ($item) {
-                    if (is_object($item) && in_array(get_class($item), [Carbon::class, IlluminateCarbon::class, DateTime::class])) {
-                        return Cell::fromValue($item->format('Y-m-d'));
-                    }
-                    return Cell::fromValue($item);
-                })
-                ->toArray()
-            );
+        return Row::fromValues(array_map(
+            fn ($item) => $item instanceof DateTimeInterface ? $item->format('Y-m-d') : $item,
+            array_values($data)
+        ));
     }
 
     public function __call($name, $arguments)

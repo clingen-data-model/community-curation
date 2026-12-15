@@ -35,8 +35,8 @@ class AssignmentReportWriter extends AbstractReportWriter implements ReportWrite
             $ca = $row['curation_activity'];
             $targets = ['all', is_null($ca) ? 'unassigned' : (in_array($ca, $caSheetNames, true) ? $ca : null)];
             foreach (array_filter($targets) as $name) {
-                $this->setCurrentSheet($sheets[$name]);
-                $this->addRow($this->createRow($row));
+                $this->writer->setCurrentSheet($sheets[$name]);
+                $this->writer->addRow($this->createRow($row));
             }
         }
 
