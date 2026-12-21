@@ -10,7 +10,7 @@ require('../sass/blank.scss')
 
 window.datepicker = require('bootstrap-datepicker');
 window.timepicker = require('timepicker');
-window.Vue = require('vue');
+window.Vue = Vue;
 
 import getAllCurationActivities from './resources/curation_activities/get_all_curation_activities'
 import getAllCurationGroups from './resources/curation_groups/get_all_curation_groups'
@@ -18,9 +18,10 @@ import getAllCurationGroups from './resources/curation_groups/get_all_curation_g
 import moment from 'moment-timezone'
 window.moment = moment;
 
-import './register_bootstrapvue_plugins.js'
-import './register_components.js';
-import './register_filters.js';
+import Vue, { createApp } from './vue-compat';
+import registerBootstrapVue from './register_bootstrapvue_plugins.js'
+import registerComponents from './register_components.js';
+import AppIcon from './components/ui/Icon.vue';
 
 import store from './store/index'
 import { mapActions, mapGetters } from 'vuex'
@@ -47,11 +48,10 @@ window.axios.interceptors.response.use(
 );
 
 if (document.getElementById('app')) {
-    const app = new window.Vue({
-        el: '#app',
-        store: store,
-        data: {
-            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
+    const rootContainer = document.getElementById('app');
+    const app = createApp({
+        data() {
+            return { timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, noMailExpanded: false };
         },
         computed: {
             infoMessages() {
@@ -60,6 +60,16 @@ if (document.getElementById('app')) {
             },
             loading() {
                 return this.$store.getters.loading;
+            }
+        },
+        watch: {
+            loading: {
+                immediate: true,
+                handler(value) {
+                    if (rootContainer.hasAttribute('data-loading-root')) {
+                        rootContainer.classList.toggle('loading', value);
+                    }
+                }
             }
         },
         methods: {
@@ -79,6 +89,12 @@ if (document.getElementById('app')) {
             this.fetchUser();
         }
     });
+    app.config.compilerOptions.compatConfig = { MODE: 2 };
+    registerBootstrapVue(app);
+    registerComponents(app);
+    app.component('app-icon', AppIcon);
+    app.use(store);
+    app.mount(rootContainer);
 }
 
 

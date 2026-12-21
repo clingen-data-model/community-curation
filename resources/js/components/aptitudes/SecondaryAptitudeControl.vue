@@ -37,6 +37,7 @@
     import TrainingAndAttestationControl from '../assignments/TrainingAndAttestationControl'
 
     export default {
+        emits: ['trainingcompleted', 'assignAptitude'],
         components: {
             TrainingAndAttestationControl
         },

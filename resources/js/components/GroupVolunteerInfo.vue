@@ -59,6 +59,7 @@
     </div>
 </template>
 <script>
+import { formatDate } from '../formatters';
 export default {
     props: {
         assignments: {
@@ -94,7 +95,7 @@ export default {
                     sortable: true,
                     label: 'Date Assigned',
                     formatter: (value, key, item) =>{
-                        return this.$options.filters.formatDate(value, 'YYYY-MM-DD')
+                        return formatDate(value, 'YYYY-MM-DD')
                     }
                 },
                 {
@@ -102,7 +103,7 @@ export default {
                     sortable: true,
                     label: 'Date trained',
                     formatter: (value, key, item) =>{
-                        return this.$options.filters.formatDate(value, 'YYYY-MM-DD')
+                        return formatDate(value, 'YYYY-MM-DD')
                     }
                 }
 

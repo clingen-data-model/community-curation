@@ -69,6 +69,7 @@
 
 <script>
     export default {
+        emits: ['uploaded'],
         props: {
             volunteer: {
                 required: true,

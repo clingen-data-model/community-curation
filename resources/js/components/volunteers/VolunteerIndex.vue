@@ -35,12 +35,12 @@
                     <div class="form-inline pr-3 border-right mr-3 align-items-start">
                         <label for="filter-input">Search:</label>
                         &nbsp;
-                        <b-form-input debounce="500" type="text" 
+                        <text-input debounce="500" type="text"
                             class="form-control form-control-sm align-top" 
                             v-model="filters.searchTerm" 
                             placeholder="filter rows" 
                             id="filter-input"
-                        ></b-form-input>
+                        ></text-input>
                     </div>
                     <div id="type-filter-container" v-if="listType == 'all'">
                         <select id="type-select" 
@@ -172,7 +172,7 @@
                         </small>
                     </template>
                     <template v-slot:cell(created_at)="{item}">
-                        {{item.created_at | formatDate('YYYY-MM-DD')}}
+                        {{formatDate(item.created_at, 'YYYY-MM-DD')}}
                     </template>   
                 </b-table>
             </div>
@@ -188,6 +188,8 @@
 </template>
 
 <script>
+import TextInput from '../ui/TextInput';
+import { formatDate } from '../../formatters';
     import getAllVolunteers from '../../resources/volunteers/get_all_volunteers'
     import findVolunteer from '../../resources/volunteers/find_volunteer'
     import getPageOfVolunteers from '../../resources/volunteers/get_page_of_volunteers'
@@ -199,10 +201,10 @@
     import AssignmentBriefList from './../assignments/AssignmentBriefList'
     import AssignmentsReportButton from '../reports/AssignmentsReportButton'
 
-    import { randomBytes } from 'crypto';
 
     export default {
         components: {
+        TextInput,
             AssignmentBriefList,
             AssignmentsReportButton
         },
@@ -322,6 +324,7 @@
             }
         },
         methods: {
+            formatDate,
             setFiltersForListType() {
                 if (this.listType == 'unassigned') {
                     this.clearFilters();

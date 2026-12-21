@@ -37,7 +37,7 @@
                     <dd class="col-md-10">{{currentDocument.category ? currentDocument.category.name : '--'}}</dd>
 
                     <dt class="col-md-2">Date uploaded:</dt>
-                    <dd class="col-md-10">{{currentDocument.created_at | formatDate('YYYY-MM-DD')}}</dd>
+                    <dd class="col-md-10">{{formatDate(currentDocument.created_at, 'YYYY-MM-DD')}}</dd>
 
                     <dt class="col-md-2" v-if="currentDocument.uploader">Uploaded by:</dt>
                     <dd class="col-md-10">{{(currentDocument.uploader) ? getUploaderName(currentDocument.uploader) : '--'}}</dd>
@@ -60,6 +60,7 @@
 </template>
 
 <script>
+import { formatDate } from '../../../formatters';
     import DocumentUploader from './DocumentUploader'
     import getAllUploads from '../../../resources/uploads/get_all_uploads'
     import { mapGetters } from 'vuex';
@@ -100,7 +101,7 @@
                         label: 'Created',
                         sortable: true,
                         formatter: (value, key, item) => {
-                            return this.$options.filters.formatDate(value, 'YYYY-MM-DD')
+                            return formatDate(value, 'YYYY-MM-DD')
                         }
                     },
                     {
@@ -122,6 +123,7 @@
             })
         },
         methods: {
+            formatDate,
             async getDocuments() {
                 this.loadingDocuments = true;
                 this.documents = await getAllUploads('with[]=category&with[]=uploader&where[user_id]='+this.volunteer.id)

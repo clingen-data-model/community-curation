@@ -6,14 +6,16 @@
         <div class="mt-2">
             <ul class="list-unstyled" v-if="notes.length > 0">
                 <li v-for="note in notes" :key="note.id" class="mb-2">
-                    <b-card>
-                        <div class="float-right ml-3">
-                            <button class="btn btn-default border btn-sm" @click="editNote(note)"><b-icon-pencil></b-icon-pencil></button>
-                            <button class="btn btn-default border btn-sm" @click="deleteNote(note)"><b-icon-trash></b-icon-trash></button>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="float-right ml-3">
+                                <button type="button" aria-label="Edit note" class="btn btn-default border btn-sm" @click="editNote(note)"><app-icon name="pencil"></app-icon></button>
+                                <button type="button" aria-label="Delete note" class="btn btn-default border btn-sm" @click="deleteNote(note)"><app-icon name="trash"></app-icon></button>
+                            </div>
+                            <p class="lead">{{note.content}}</p>
+                            created on {{formatDate(note.created_at, 'YYYY-MM-DD hh:mm a')}} by {{note.creator.name}}
                         </div>
-                        <p class="lead">{{note.content}}</p>
-                        created on {{note.created_at | formatDate('YYYY-MM-DD hh:mm a')}} by {{note.creator.name}}
-                    </b-card>
+                    </div>
                 </li>
             </ul>
             <div  class="alert alert-light border text-center" 
@@ -34,11 +36,14 @@
     </div>
 </template>
 <script>
+import AppIcon from '../ui/Icon';
+import { formatDate } from '../../formatters';
 import { all as getAllNotes, destroy as destroyNote } from '../../resources/notes'
 import NoteForm from './NoteForm'
 
 export default {
     components: {
+        AppIcon,
         NoteForm
     },
     props: {
@@ -79,6 +84,7 @@ export default {
 
     },
     methods: {
+        formatDate,
         async getNotes() {
             this.loading = true;
             this.notes = await getAllNotes({

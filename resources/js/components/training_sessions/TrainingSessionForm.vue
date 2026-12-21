@@ -29,7 +29,7 @@
             <label class="col-sm-3" for="duration-field">Duration (in minutes)*</label>
             <div class="col-sm-9">
                 <input type="text" v-model="duration" id="duration-field" class="form-control" @change="updateEndsAt">
-                <small class="text-muted">Ends {{this.newSessionData.ends_at | formatDate('YYYY-MM-DD hh:mm A')}}</small>
+                <small class="text-muted">Ends {{formatDate(this.newSessionData.ends_at, 'YYYY-MM-DD hh:mm A')}}</small>
                 <validation-error :errors="durationErrors"></validation-error>
             </div>
         </div>
@@ -72,6 +72,7 @@
     </div>
 </template>
 <script>
+import { formatDate } from '../../formatters';
 import moment from 'moment'
 import TrainingSession from '../../entities/training_session'
 import DateTime from '../DateTime'
@@ -80,6 +81,7 @@ import getBaselineActivities from '../../resources/curation_activities/getBaseli
 import InviteEmailPreview from './InviteEmailPreview'
 
 export default {
+    emits: ['canceled', 'saved'],
     components: {
         DateTime,
         InviteEmailPreview
@@ -112,6 +114,7 @@ export default {
         }
     },
     methods: {
+        formatDate,
         updateTopic() {
             if (this.newSessionData.topic_id) {
                 this.$set(this.newSessionData, 'topic', this.topics.find(topic => topic.id == this.newSessionData.topic_id))

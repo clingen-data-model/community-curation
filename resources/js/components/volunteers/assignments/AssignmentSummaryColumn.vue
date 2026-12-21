@@ -12,7 +12,7 @@
                         <span v-if="subAsn.assignable.url">
                             <a :href="subAsn.assignable.url" target="curation-group" title="curation group info page">
                                 {{subAsn.assignable.name}}
-                                <b-icon-box-arrow-up-right />
+                                <app-icon name="box-arrow-up-right" />
                             </a>
                         </span>
                         <span v-else>
@@ -82,7 +82,10 @@
     </div>
 </template>
 <script>
+import AppIcon from '../../ui/Icon';
 export default {
+    components: { AppIcon },
+    emits: ['manageAssignments'],
     props: {
         assignment: {
             required: true,

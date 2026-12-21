@@ -24,6 +24,7 @@
     import BasicInfoCard from '../BasicInfoCard'
 
     export default {
+        emits: ['updatevolunteer'],
         components: {
             AssignmentCard, 
             BasicInfoCard,

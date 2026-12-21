@@ -7,6 +7,7 @@
 </template>
 <script>
 export default {
+    emits: ['input'],
     props: {
         name: {
             type: String,

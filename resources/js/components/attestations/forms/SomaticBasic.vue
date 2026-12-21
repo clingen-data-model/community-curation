@@ -7,102 +7,130 @@
         </p>
         
         <question-block>
-            <div slot="question-text" class="mb-1">
-                 I have attended the live ClinGen Somatic – CIViC training Session.
-            </div>
-            <radio-group
-                slot="answer-block"
-                name="attendedCIVicTraining"
-                v-model="attendedCIVicTraining"
-                :options="[{label: 'Yes', value: 1}, {label: 'No', value: 0}]"
-            ></radio-group>
+            <template v-slot:question-text>
+                <div class="mb-1">
+                     I have attended the live ClinGen Somatic – CIViC training Session.
+                </div>
+            </template>
+            <template v-slot:answer-block>
+                <radio-group
+                    name="attendedCIVicTraining"
+                    v-model="attendedCIVicTraining"
+                    :options="[{label: 'Yes', value: 1}, {label: 'No', value: 0}]"
+                ></radio-group>
+            </template>
 
         </question-block>
 
         <div v-show="attendedCIVicTraining === 0" class="pl-4">
             <question-block>
-                <div slot="question-text">
-                        I have watched the "CIViC - Getting Started" video.
-                </div>
-                <radio-group 
-                    slot="answer-block" 
-                    name="watchedCIVicGettingStarted"
-                    v-model="watchedCIVicGettingStarted"
-                    :options="[{label: 'Yes', value: 1}, {label: 'No', value: 0}]"
-                    ></radio-group>
+                <template v-slot:question-text>
+                    <div>
+                            I have watched the "CIViC - Getting Started" video.
+                    </div>
+                </template>
+                <template v-slot:answer-block>
+                    <radio-group
+                        name="watchedCIVicGettingStarted"
+                        v-model="watchedCIVicGettingStarted"
+                        :options="[{label: 'Yes', value: 1}, {label: 'No', value: 0}]"
+                        ></radio-group>
+                </template>
             </question-block>
             
             <question-block>
-                <div slot="question-text">
-                        I have watched the "CIViC - Adding Evidence" video.
-                </div>
-                <radio-group 
-                    slot="answer-block" 
-                    name="watchedCIVicAddingEvidence"
-                    v-model="watchedCIVicAddingEvidence"
-                    :options="[{label: 'Yes', value: 1}, {label: 'No', value: 0}]"
-                    ></radio-group>
+                <template v-slot:question-text>
+                    <div>
+                            I have watched the "CIViC - Adding Evidence" video.
+                    </div>
+                </template>
+                <template v-slot:answer-block>
+                    <radio-group
+                        name="watchedCIVicAddingEvidence"
+                        v-model="watchedCIVicAddingEvidence"
+                        :options="[{label: 'Yes', value: 1}, {label: 'No', value: 0}]"
+                        ></radio-group>
+                </template>
             </question-block>
 
             <question-block>
-                <div slot="question-text">
-                        I have watched the "CIViC - Editing Entities" video.
-                </div>
-                <radio-group 
-                    slot="answer-block" 
-                    name="watchedCIVicEditingEntities"
-                    v-model="watchedCIVicEditingEntities"
-                    :options="[{label: 'Yes', value: 1}, {label: 'No', value: 0}]"
-                    ></radio-group>
+                <template v-slot:question-text>
+                    <div>
+                            I have watched the "CIViC - Editing Entities" video.
+                    </div>
+                </template>
+                <template v-slot:answer-block>
+                    <radio-group
+                        name="watchedCIVicEditingEntities"
+                        v-model="watchedCIVicEditingEntities"
+                        :options="[{label: 'Yes', value: 1}, {label: 'No', value: 0}]"
+                        ></radio-group>
+                </template>
             </question-block>
 
             <question-block>
-                <div slot="question-text">
-                        I have read the “Somatic cancer variant curation and harmonization through consensus minimum variant level data” pape.
-                </div>
-                <radio-group 
-                    slot="answer-block" 
-                    name="readCurationAndHarmonization"
-                    v-model="readCurationAndHarmonization"
-                    :options="[{label: 'Yes', value: 1}, {label: 'No', value: 0}]"
-                    ></radio-group>
+                <template v-slot:question-text>
+                    <div>
+                            I have read the “Somatic cancer variant curation and harmonization through consensus minimum variant level data” pape.
+                    </div>
+                </template>
+                <template v-slot:answer-block>
+                    <radio-group
+                        name="readCurationAndHarmonization"
+                        v-model="readCurationAndHarmonization"
+                        :options="[{label: 'Yes', value: 1}, {label: 'No', value: 0}]"
+                        ></radio-group>
+                </template>
             </question-block>
         </div>
 
         <question-block>
-            <div slot="question-text">
-                   I have created a CIViC account
-            </div>
-            <radio-group
-                slot="answer-block"
-                name="createdCIVicAccount"
-                v-model="createdCIVicAccount"
-                :options="[{label: 'Yes', value: 1}, {label: 'No', value: 0}]"
-                ></radio-group>
+            <template v-slot:question-text>
+                <div>
+                       I have created a CIViC account
+                </div>
+            </template>
+            <template v-slot:answer-block>
+                <radio-group
+                    name="createdCIVicAccount"
+                    v-model="createdCIVicAccount"
+                    :options="[{label: 'Yes', value: 1}, {label: 'No', value: 0}]"
+                    ></radio-group>
+            </template>
         </question-block>
 
         <question-block v-if="createdCIVicAccount == 1" class="pl-4 mb-4" style="display:flex">
-            <div slot="question-text">
-                Please provide your CIViC username:
-            </div>
-            <div slot="answer-block" class="form-inline ml-2">
-                <input class="form-control form-control-sm" type="text" name="CIViCUsername" v-model="CIViCUsername">
-            </div>
+            <template v-slot:question-text>
+                <div>
+                    Please provide your CIViC username:
+                </div>
+            </template>
+            <template v-slot:answer-block>
+                <div class="form-inline ml-2">
+                    <input class="form-control form-control-sm" type="text" name="CIViCUsername" v-model="CIViCUsername">
+                </div>
+            </template>
         </question-block>
 
         <question-block class="mb-4">
-            <div slot="question-text">
-                Which CDWG (task forces) or SC-VCEP would you like to participate in? <span class="font-italic">Check the SVCEP Groups <a href="https://clinicalgenome.org/working-groups/clinical-domain/somatic-cancer-cdwg/" target="_blank">here</a>.</span>
-            </div>
-            <div slot="answer-block" class="form-inline">
-                <input type="text" name="scvcepGroupPreference" v-model="scvcepGroupPreference" class="form-control form-control-sm" size="50" max="200">
-            </div>
+            <template v-slot:question-text>
+                <div>
+                    Which CDWG (task forces) or SC-VCEP would you like to participate in? <span class="font-italic">Check the SVCEP Groups <a href="https://clinicalgenome.org/working-groups/clinical-domain/somatic-cancer-cdwg/" target="_blank">here</a>.</span>
+                </div>
+            </template>
+            <template v-slot:answer-block>
+                <div class="form-inline">
+                    <input type="text" name="scvcepGroupPreference" v-model="scvcepGroupPreference" class="form-control form-control-sm" size="50" max="200">
+                </div>
+            </template>
             
         </question-block>
 
         <br />
         
-        <div slot="signature-text">I, {{attestation.user.name}}, attest that as of {{signedAt}} I have completed all the elements of the Somatic Cancer Training.</div>
+        <template v-slot:signature-text>
+            <div>I, {{attestation.user.name}}, attest that as of {{signedAt}} I have completed all the elements of the Somatic Cancer Training.</div>
+        </template>
     </attestation-form>
 </template>
 

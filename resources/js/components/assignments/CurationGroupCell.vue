@@ -44,6 +44,7 @@
     import StatusBadge from './StatusBadge'
 
     export default {
+        emits: ['assignmentsupdated', 'save', 'cancel', 'unassign'],
         components: {
             StatusBadge
         },

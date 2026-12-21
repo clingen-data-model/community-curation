@@ -29,6 +29,7 @@
 import markTrainingComplete from '../../resources/trainings/mark_training_complete'
 
 export default {
+    emits: ['trainingcompleted'],
     props: {
         userAptitude: {
             required: true

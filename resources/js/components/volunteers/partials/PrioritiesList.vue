@@ -42,13 +42,13 @@
                         <td>{{priority.curation_activity.name}}</td>
                         <td>{{(priority.curation_group) ? priority.curation_group.name : '--'}}</td>
                         <td>
-                            {{priority.effort_experience | boolToHuman }}
+                            {{boolToHuman(priority.effort_experience)}}
                             <span v-if="priority.effort_experience == 1">
                                 - {{priority.effort_experience_details}}
                             </span>
                         </td>
                         <td>
-                            {{priority.activity_experience | boolToHuman }}
+                            {{boolToHuman(priority.activity_experience)}}
                             <span v-if="priority.activity_experience == 1">
                                 - {{priority.activity_experience_details}}
                             </span>
@@ -83,10 +83,13 @@
 </template>
 
 <script>
+import { boolToHuman } from '../../../formatters';
     import {mapGetters} from 'vuex'
     import ComprehensiveConvertConfirmation from '../ComprehensiveConvertConfirmation.vue'
 
     export default {
+        emits: ['saved'],
+    methods: { boolToHuman, },
         components: {
             ComprehensiveConvertConfirmation
         },

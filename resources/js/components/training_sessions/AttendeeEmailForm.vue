@@ -39,6 +39,7 @@
 import { mapMutations } from 'vuex'
 
 export default {
+    emits: ['sending', 'sent', 'canceled'],
     props: {
         trainingSession: {
             required: true,

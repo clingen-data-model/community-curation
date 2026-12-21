@@ -15,11 +15,11 @@
         <div class="card card-default" v-if="!loading || volunteer.name">
             <div class="card-header">
                 <div v-if="user.isAdminOrProgrammer()">
-                    <b-dropdown id="user-menu-dropdown" text="..." variant="light" no-caret class="float-right" right>
-                        <b-dropdown-item @click="showStatusForm = true">Update Status</b-dropdown-item>
-                        <b-dropdown-item @click="showVolunteerTypeForm = true" v-if="!volunteer.isComprehensive()">Make Comprehensive</b-dropdown-item>
-                        <b-dropdown-item @click="impersonateVolunteer" v-if="$store.state.user.isProgrammer() || $store.state.user.isAdmin()">Impersonate this volunteer</b-dropdown-item>
-                    </b-dropdown>
+                    <action-dropdown id="user-menu-dropdown" text="..." variant="light" no-caret class="float-right" right>
+                        <li role="presentation"><button type="button" class="dropdown-item" role="menuitem" @click="showStatusForm = true">Update Status</button></li>
+                        <li role="presentation"><button type="button" class="dropdown-item" role="menuitem" @click="showVolunteerTypeForm = true" v-if="!volunteer.isComprehensive()">Make Comprehensive</button></li>
+                        <li role="presentation"><button type="button" class="dropdown-item" role="menuitem" @click="impersonateVolunteer" v-if="$store.state.user.isProgrammer() || $store.state.user.isAdmin()">Impersonate this volunteer</button></li>
+                    </action-dropdown>
                 </div>
                 <h3 class="mb-0">Volunteer - {{volunteer.name || 'loading...'}} <small>({{volunteer.id}})</small></h3>
             </div>
@@ -36,33 +36,33 @@
                         @updatevolunteer="findVolunteer"
                     ></volunteer-status-alert>
                 </non-volunteer>
-                <b-tabs content-class="p-3 border-left border-right border-bottom">
-                    <b-tab title="Summary" active>
+                <section-tabs :tabs="detailTabs" content-class="p-3 border-left border-right border-bottom">
+                    <template #summary>
                         <volunteer-summary
                             :volunteer="volunteer"
                             @updatestatus="showStatusForm = true"
                             @updatevolunteer="handleUpdate"
                         ></volunteer-summary>
-                    </b-tab>
-                    <b-tab title="Attestations">
+                    </template>
+                    <template #attestations>
                         <attestations-list :volunteer="volunteer"></attestations-list>
-                    </b-tab>
-                    <b-tab title="Trainings">
+                    </template>
+                    <template #trainings>
                         <trainings-list :volunteer="volunteer"></trainings-list>
-                    </b-tab>
-                    <b-tab title="Documents">
+                    </template>
+                    <template #documents>
                         <documents-card :volunteer="volunteer"></documents-card>
-                    </b-tab>
-                    <b-tab title="Priorities" v-if="volunteer.isComprehensive()">
+                    </template>
+                    <template #priorities>
                         <priorities-list :volunteer="volunteer"></priorities-list>
-                    </b-tab>
-                    <b-tab title="Survey Data">
+                    </template>
+                    <template #survey>
                         <survey-responses :volunteer="volunteer"></survey-responses>
-                    </b-tab>
-                    <b-tab title="Notes" v-if="user.hasPermission('create notes')">
+                    </template>
+                    <template #notes>
                         <notes-list notable-type="App\User" :notable-id="volunteer.id"></notes-list>
-                    </b-tab>
-                </b-tabs>
+                    </template>
+                </section-tabs>
             </div>
         </div>
         <b-modal title="Update Status" hide-footer v-model="showStatusForm">
@@ -95,6 +95,8 @@
 </template>
 
 <script>
+import SectionTabs from '../ui/SectionTabs';
+import ActionDropdown from '../ui/ActionDropdown';
     import {mapGetters} from 'vuex'
     import findVolunteer from '../../resources/volunteers/find_volunteer'
     import impersonateUser from '../../resources/users/impersonate_user'
@@ -127,6 +129,8 @@
             }
         },
         components: {
+        SectionTabs,
+        ActionDropdown,
             volunteerSummary,
             volunteerStatusAlert,
             ApplicationData,
@@ -152,6 +156,17 @@
             }
         },
         computed: {
+            detailTabs() {
+                return [
+                    {key: 'summary', title: 'Summary'},
+                    {key: 'attestations', title: 'Attestations'},
+                    {key: 'trainings', title: 'Trainings'},
+                    {key: 'documents', title: 'Documents'},
+                    ...(this.volunteer.isComprehensive() ? [{key: 'priorities', title: 'Priorities'}] : []),
+                    {key: 'survey', title: 'Survey Data'},
+                    ...(this.user.hasPermission('create notes') ? [{key: 'notes', title: 'Notes'}] : [])
+                ];
+            },
             isComprehensive: function () {
                 return this.volunteer.volunteer_type_id == 2;
             },

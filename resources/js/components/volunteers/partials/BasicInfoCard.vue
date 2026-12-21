@@ -74,6 +74,7 @@
     import HypothesisReminder from './HypothesisReminder'
 
     export default {
+        emits: ['updatevolunteer'],
         components: {
             AlreadyMemberNotice,
             BasicInfoForm,

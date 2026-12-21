@@ -1,7 +1,10 @@
 @extends('layouts.app')
 
 @section('content')
-    <b-card title="Curation Activities">
-        <curation-activity-list :initial-activities="{{$curationActivities}}"></curation-activity-list>
-    </b-card>
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Curation Activities</h4>
+            <curation-activity-list :initial-activities="{{$curationActivities}}"></curation-activity-list>
+        </div>
+    </div>
 @endsection

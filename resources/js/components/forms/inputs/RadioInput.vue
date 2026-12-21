@@ -18,6 +18,7 @@
 
 <script>
     export default {
+        emits: ['input'],
         props: {
             name: {
                 required: true,

@@ -1,9 +1,12 @@
 <template>
     <div>
-        <b-input-group :append="currentTimezone">
+        <div class="input-group" role="group">
             <date-picker class="form-control" v-model="dateValue" :id="dateInputId"></date-picker>
             <time-picker class="form-control" v-model="timeValue" :id="timeInputId"></time-picker>
-        </b-input-group>
+            <div class="input-group-append" v-if="currentTimezone">
+                <div class="input-group-text">{{ currentTimezone }}</div>
+            </div>
+        </div>
     </div>
 </template>
 <script>
@@ -12,6 +15,7 @@ import TimePicker from './forms/inputs/TimePicker'
 import DatePicker from './forms/inputs/DatePicker'
 
 export default {
+    emits: ['input', 'change'],
     components: {
         TimePicker,
         DatePicker

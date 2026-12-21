@@ -5,6 +5,7 @@
 import {debounce} from 'lodash'
 
 export default {
+    emits: ['input'],
     props: {
         value: {
             required: true

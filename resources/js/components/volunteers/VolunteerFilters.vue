@@ -16,13 +16,13 @@
         <div class="form-inline border-right pr-3" v-if="!hideSearch">
             <label for="filter-input">Search:</label>
             &nbsp;
-            <b-form-input type="text" 
+            <text-input type="text"
                 class="form-control form-control-sm" 
                 v-model="filters.searchTerm" 
                 placeholder="filter rows" 
                 id="filter-input"
                 :debounce="250"
-            ></b-form-input>
+            ></text-input>
         </div>
         <div class="pl-3" id="type-filter-container">
             <select id="type-select" 
@@ -90,12 +90,15 @@
     </div>
 </template>
 <script>
+import TextInput from '../ui/TextInput';
     import getAllCurationGroups from '../../resources/curation_groups/get_all_curation_groups'
     import getAllCurationActivities from '../../resources/curation_activities/get_all_curation_activities';
     import getAllVolunteerStatuses from '../../resources/volunteers/get_all_volunteer_statuses';
     import getAllVolunteerTypes from '../../resources/volunteers/get_all_volunteer_types';
 
     export default {
+    components: { TextInput },
+        emits: ['filters-changed', 'input'],
         props: {
             hideSearch: {
                 required: false,

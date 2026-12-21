@@ -1,52 +1,55 @@
 <template>
     <div>
-        <b-card title="Curation Groups">
-            <div class="d-flex justify-content-between mb-2 p-0 filter-row">
-                <div class="form-inline mr-2">
-                    <label for="filter-input">Search:</label>
-                    &nbsp;
-                    <input type="text" 
-                        class="form-control form-control-sm" 
-                        v-model="filters.searchTerm" 
-                        placeholder="filter rows" 
-                        id="filter-input"
-                    >
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Curation Groups</h4>
+                <div class="d-flex justify-content-between mb-2 p-0 filter-row">
+                    <div class="form-inline mr-2">
+                        <label for="filter-input">Search:</label>
+                        &nbsp;
+                        <input type="text"
+                            class="form-control form-control-sm"
+                            v-model="filters.searchTerm"
+                            placeholder="filter rows"
+                            id="filter-input"
+                        >
+                    </div>
+                    <b-pagination
+                        size="sm"
+                        hide-goto-end-buttons
+                        :total-rows="totalRows"
+                        :per-page="pageLength"
+                        v-model="currentPage"
+                        class="pl-3 mb-0"
+                    ></b-pagination>
                 </div>
-                <b-pagination
-                    size="sm"
-                    hide-goto-end-buttons
-                    :total-rows="totalRows"
-                    :per-page="pageLength"
-                    v-model="currentPage"
-                    class="pl-3 mb-0"
-                ></b-pagination>
-            </div>
-            <b-table 
-                :fields="fields"
-                :items="groupProvider"
-                :sort-by.sync="sortKey"
-                :sort-desc.sync="sortDesc"
-                @sort-changed="handleSortChanged"
-                :no-local-sorting="true"
-                :show-empty="true"
-                :filter="filters"
-                :current-page="currentPage"
-                @row-clicked="navigateToGroup"
-            ></b-table>
-            <div class="d-flex justify-content-between mb-2 p-0 filter-row">
-                <div class="">
+                <b-table
+                    :fields="fields"
+                    :items="groupProvider"
+                    :sort-by.sync="sortKey"
+                    :sort-desc.sync="sortDesc"
+                    @sort-changed="handleSortChanged"
+                    :no-local-sorting="true"
+                    :show-empty="true"
+                    :filter="filters"
+                    :current-page="currentPage"
+                    @row-clicked="navigateToGroup"
+                ></b-table>
+                <div class="d-flex justify-content-between mb-2 p-0 filter-row">
+                    <div class="">
+                    </div>
+                    <b-pagination
+                        size="sm"
+                        hide-goto-end-buttons
+                        :total-rows="totalRows"
+                        :per-page="pageLength"
+                        v-model="currentPage"
+                        class="pl-3 mb-0"
+                    ></b-pagination>
                 </div>
-                <b-pagination
-                    size="sm"
-                    hide-goto-end-buttons
-                    :total-rows="totalRows"
-                    :per-page="pageLength"
-                    v-model="currentPage"
-                    class="pl-3 mb-0"
-                ></b-pagination>
-            </div>
 
-        </b-card>
+            </div>
+        </div>
     </div>
 </template>
 <script>

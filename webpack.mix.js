@@ -1,68 +1,25 @@
 const mix = require('laravel-mix');
-const { webpackConfig } = require('laravel-mix');
 const { CleanWebpackPlugin } = require('clean-webpack-plugin');
 
-
-mix.options({
-    hmrOptions: {
-        host: "localhost",
-        port: '8081'
-    },
-    // purifyCss: true,
-});
-
-if (mix.dev) {
-    mix.webpackConfig({
-        mode: "development",
-        devtool: "inline-source-map",
-        devServer: {
-            disableHostCheck: true,
-            headers: {
-                'Access-Control-Allow-Origin': '*'
-            },
-            host: "localhost",
-            port: '8081'
-        },
-        resolve: {
-            alias: {
-                moment: 'moment/src/moment',
-            }
-        }
-    });
-}
-mix.config.webpackConfig.output = {
-    chunkFilename: mix.inProduction() ? 'js/modules/[name].[contenthash].js' : 'js/modules/[name].bundle.js',
-    publicPath: '/',
-}
+mix.setPublicPath('public');
+mix.options({ hmrOptions: { host: 'localhost', port: 8081 } });
+mix.define({ __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: false });
 
 mix.webpackConfig({
-    plugins: [
-        new CleanWebpackPlugin({
-            // dry: true,
-            cleanOnceBeforeBuildPatterns: ['!**/*', 'js/**/*', 'js/modules/*', 'css/**/*']
-        }),
-    ]
-})
+    output: {
+        chunkFilename: mix.inProduction() ? 'js/modules/[name].[contenthash].js' : 'js/modules/[name].bundle.js',
+        publicPath: '/'
+    },
+    // Blade supplies the root template, so Vue's runtime-only build is insufficient.
+    resolve: { alias: { vue$: '@vue/compat/dist/vue.esm-bundler.js' } },
+    plugins: [new CleanWebpackPlugin({
+        cleanOnceBeforeBuildPatterns: ['!**/*', 'js/**/*', 'js/modules/*', 'css/**/*']
+    })]
+});
 
-mix.sass('resources/sass/app.scss', 'public/css')
-    .sourceMaps();
-
-mix.js('resources/js/app.js', 'public/js')
-    // .extract([
-    //     'vue', 
-    //     'moment', 
-    //     'bootstrap-datepicker', 
-    //     'timepicker',
-    //     'axios', 
-    //     'jquery',
-    // ])
-    .sourceMaps();
-
+mix.sass('resources/sass/app.scss', 'public/css').sourceMaps(true, 'inline-source-map');
+mix.js('resources/js/app.js', 'public/js').vue({ version: 3, options: { compilerOptions: { compatConfig: { MODE: 2 } } } }).sourceMaps(true, 'inline-source-map');
 
 if (mix.inProduction()) {
     mix.version();
 }
-
-
-// console.log(mix.config);
-// throw new Error('die!')

@@ -1,20 +1,22 @@
 <template>
     <question-block class="border-top pt-1 attestation-question">
-        <template slot="question-text">
+        <template v-slot:question-text>
                 {{question}}
         </template>
         <pre>{{proxyValue}}</pre>
-        <boolean-radio-group
-            slot="answer-block"
-            :name="name"
-            v-model="proxyValue"
-            class="ml-3 mt-1"
-        ></boolean-radio-group>
+        <template v-slot:answer-block>
+            <boolean-radio-group
+                :name="name"
+                v-model="proxyValue"
+                class="ml-3 mt-1"
+            ></boolean-radio-group>
+        </template>
     </question-block>
 
 </template>
 <script>
 export default {
+    emits: ['input'],
     props: {
         question: {
             type: String,

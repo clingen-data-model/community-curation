@@ -29,8 +29,8 @@ cp .env.example .env
 
 Then edit as needed... maybe you'll want to change the things that are defined as `changeme`...
 
-At the moment, you will be unable to build the project without a license to Backpack for Laravel
-(which needs to be referenced in COMPOSER_AUTH). Removing that dependency is TBD.
+The former administration interface is temporarily unavailable during modernization.
+See [the administration restoration checklist](Documentation/admin-restoration.md).
 
 ### Seeding the database
 
@@ -154,6 +154,17 @@ The CCDB does not currently integrate with the ClinGen DataExchange.
 The frontend client is built using Vuejs v2.  It leverages vuex for the global store.  The CCDB frontend is NOT a single-page-app.  Each page is effectively a self-contained vue app.
 
 ## DevOps
+CCDB targets **PHP 8.4** for PHP-FPM, CLI, queue workers and the scheduler;
+Composer requires `^8.4`. Compose defaults to the verified shared image
+`ghcr.io/clingen-data-model/cgwi-php-13.2-8.4:v1.1.11` for app, nginx, queue and
+scheduler. A `DOCKER_IMAGE` override must provide the same PHP 8.4 runtime and
+required extensions. See [PHP 8.4 runtime and deployment baseline](Documentation/php-84-runtime.md)
+for image provenance, extension requirements and rollout checks.
+
+For Helm, apply [.openshift/php84-values.yaml](.openshift/php84-values.yaml) after
+the environment's private values. Updating Compose does not update a deployed
+Helm release; verify every rendered PHP container image before rollout.
+
 The demo and production instances of the GPM are hosted on UNC's [Cloudapps OpenShift
 cluster](https://console.cloudapps.unc.edu) in the `dept-community-curation` project. OpenShift is
 RedHat's value-add to the Kubernetes open source project. You're better off referencing Kubernetes

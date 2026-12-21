@@ -5,6 +5,7 @@
 import moment from 'moment'
 
 export default {
+    emits: ['input'],
     props: {
         value: {
             required: true

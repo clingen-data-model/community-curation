@@ -51,10 +51,10 @@
                                 </button>
                                 <small class="text-muted" v-show="item.training_complete">Training Complete</small>
                                 <span v-if="item.already_clingen_member" :id="`already-clingen-member-${item.id}`">
-                                    <b-icon 
-                                        icon="person-badge-fill" 
+                                    <app-icon
+                                        name="person-badge-fill" label="Already a ClinGen member"
                                         style="color: SteelBlue!important" 
-                                    ></b-icon>
+                                    ></app-icon>
                                     <b-popover :target="`already-clingen-member-${item.id}`" triggers="hover">
                                         <strong>Already a ClinGen member.</strong>
                                         <div v-if="item.already_member_groups">
@@ -78,6 +78,8 @@
         </section>
 </template>
 <script>
+import AppIcon from '../ui/Icon';
+import { formatDate } from '../../formatters';
 import {mapMutations} from 'vuex'
 
 import getAttendees from '../../resources/training_sessions/attendees/get_attendees'
@@ -87,6 +89,7 @@ import AttendeeEmailForm from './AttendeeEmailForm'
 
 export default {
     components: {
+        AppIcon,
         AttendeeEmailForm,
     },
     props: {
@@ -122,7 +125,7 @@ export default {
                     sortable: true,
                     formatter: (value, key, item) => {
                         if (item.assignments[0]) {
-                            return this.$root.$options.filters.formatDate(item.assignments[0].date_assigned, 'YYYY-MM-DD')
+                            return formatDate(item.assignments[0].date_assigned, 'YYYY-MM-DD')
                         } else {
                             console.info('missing assignments',item)
                         }

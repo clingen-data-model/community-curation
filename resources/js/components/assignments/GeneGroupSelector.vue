@@ -67,6 +67,7 @@ import getAllGenes from '../../resources/genes/get_all_genes'
 import StatusBadge from './StatusBadge'
 
 export default {
+    emits: ['assignmentsupdated', 'save', 'cancel', 'unassign'],
     components: {
         StatusBadge
     },

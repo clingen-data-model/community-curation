@@ -9,6 +9,7 @@
 import {create as createNote, update as updateNote } from './../../resources/notes'
 
 export default {
+    emits: ['canceled', 'saved'],
     props: {
         note: {
             type: Object,

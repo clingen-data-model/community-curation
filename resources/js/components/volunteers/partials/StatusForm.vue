@@ -24,6 +24,7 @@
     import Volunteer from '../../../entities/volunteer';
 
     export default {
+        emits: ['no-change', 'updatevolunteer'],
         props: {
             volunteer: {
                 required: true,

@@ -1,7 +1,7 @@
 <template>
     <div>
-        <b-tabs vertical pills>
-            <b-tab title="Application">
+        <section-tabs vertical pills :tabs="[{key: 'application', title: 'Application'}, {key: 'three', title: '3 Month Followup'}, {key: 'six', title: '6 Month Followup'}]">
+            <template #application>
                 <survey-data :survey-data="volunteer.application">
                     <h4>
                         <strong>This volunteer did not complete an application.</strong>
@@ -15,31 +15,33 @@
                         <li>Something mysterious is going on and you should contact an administrator.</li>
                     </ul>
                 </survey-data>
-            </b-tab>
-            <b-tab title="3 Month Followup">
+            </template>
+            <template #three>
                 <survey-data :survey-data="volunteer.three_month">
                     <non-volunteer>The volunteer hasn't completed a 3 month followup yet</non-volunteer>
                     <only-this-volunteer :volunteer="volunteer">
                         No data yet.
                     </only-this-volunteer>
                 </survey-data>
-            </b-tab>
-            <b-tab title="6 Month Followup">
+            </template>
+            <template #six>
                 <survey-data :survey-data="volunteer.six_month">
                     <non-volunteer>The volunteer hasn't completed a 6 month followup yet</non-volunteer>
                     <only-this-volunteer :volunteer="volunteer">
                         No data yet.
                     </only-this-volunteer>
                 </survey-data>
-            </b-tab>
-        </b-tabs>
+            </template>
+        </section-tabs>
     </div>
 </template>
 <script>
+import SectionTabs from '../../../ui/SectionTabs';
     import SurveyData from '../SurveyData'
 
     export default {
         components: {
+        SectionTabs,
             SurveyData,
         },
         props: {

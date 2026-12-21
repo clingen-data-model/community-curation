@@ -15,11 +15,12 @@
                 </h3>
             </div>
             <div class="card-body">
-                <b-tabs pills v-model="selectedTab">
-                    <b-tab>
-                        <template v-slot:title>
-                            Upcoming <b-badge class="ml-1" variant="light">{{sessions.length}}</b-badge>
+                <section-tabs pills v-model="selectedTab" :tabs="[{key: 'upcoming', title: 'Upcoming'}, {key: 'past', title: 'Past'}]">
+                    <template #title-upcoming>
+                            Upcoming <span class="badge badge-light ml-1">{{sessions.length}}</span>
                         </template>
+<template #upcoming>
+
                         <b-table :fields="fields" :items="sessions" class="mt-4 cursor-pointer"
                             :sort-by.sync="sortBy"
                             :sort-desc.sync="sortDesc"
@@ -36,11 +37,12 @@
                                 {{item.starts_at.format('MMMM D, YYYY - h:mm a')}}
                             </template>
                         </b-table>        
-                    </b-tab>
-                    <b-tab title="Past">
-                        <template v-slot:title>
-                            Past <b-badge class="ml-1" variant="light">{{pastSessions.length}}</b-badge>
+                    </template>
+                    <template #title-past>
+                            Past <span class="badge badge-light ml-1">{{pastSessions.length}}</span>
                         </template>
+<template #past>
+
                         <b-table :fields="fields" :items="pastSessions" class="mt-4"
                             :sort-by.sync="pastSortBy"
                             :sort-desc.sync="pastSortDesc"
@@ -58,8 +60,8 @@
                                 </div>
                             </template>
                         </b-table>        
-                    </b-tab>
-                </b-tabs>
+                    </template>
+                </section-tabs>
             </div>
         </div>
         
@@ -80,6 +82,8 @@
     </div>
 </template>
 <script>
+import SectionTabs from '../ui/SectionTabs';
+import { formatDate } from '../../formatters';
 import getTrainingSessions from '../../resources/training_sessions/get_training_sessions';
 import destroyTrainingSession from '../../resources/training_sessions/destroy';
 import createTrainingSession from '../../resources/training_sessions/create';
@@ -90,6 +94,7 @@ import TrainingSession from '../../entities/training_session'
 
 export default {
     components: {
+        SectionTabs,
         TrainingSessionForm
     },
     data() {
@@ -107,7 +112,7 @@ export default {
                     key: 'starts_at',
                     label: 'Date & Time',
                     sortable: 'true',
-                    formatter: (value, key, item) => this.$options.filters.formatDate(value, 'YYYY-MM-DD HH:mm')+' EST',
+                    formatter: (value, key, item) => formatDate(value, 'YYYY-MM-DD HH:mm')+' EST',
                     sortByFormatted: true
                 },
                 {

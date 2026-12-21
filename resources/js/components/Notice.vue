@@ -7,6 +7,7 @@
 
 <script>
 export default {
+    emits: ['cleared'],
     props: {
         autoClose: {
             type: Boolean,

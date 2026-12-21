@@ -24,6 +24,7 @@
 
 <script>
     export default {
+        emits: ['change', 'input'],
         props: {
             value: {
                 required: false

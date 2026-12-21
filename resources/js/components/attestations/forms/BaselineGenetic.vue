@@ -8,20 +8,24 @@
             :value="question.value"
             :name="question.name"
             :required="question.required"
-            @input="$set(question, 'value', $event);"
+            @input="question.value = $event;"
         >
         </attestation-question>
 
 
         <question-block v-show="showHypothesisId" class="form-inline ml-4">
-            <template slot="question-text">
+            <template v-slot:question-text>
                 My hypothes.is username:&nbsp;
             </template>
-            <input type="text" v-model="hypothesis_id" slot="answer-block" class="form-control" name="hypothesis_id" @input="checkCanSubmit()">
+            <template v-slot:answer-block>
+                <input type="text" v-model="hypothesis_id" class="form-control" name="hypothesis_id" @input="checkCanSubmit()">
+            </template>
         </question-block>
 
 
-        <div slot="signature-text">I, {{attestation.user.name}}, attest that as of {{signedAt}} I have completed all the elements of the Baseline Basic evidence Training.</div>
+        <template v-slot:signature-text>
+            <div>I, {{attestation.user.name}}, attest that as of {{signedAt}} I have completed all the elements of the Baseline Basic evidence Training.</div>
+        </template>
     </attestation-form>
 </template>
 <script>

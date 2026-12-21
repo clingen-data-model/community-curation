@@ -29,6 +29,7 @@ import AssignmentStatusInput from '../volunteers/partials/AssignmentStatusInput'
 import updateAssignment from '../../resources/assignments/update_assignment'
 
 export default {
+    emits: ['assignmentsupdated'],
     components: {
         AssignmentStatusInput
     },

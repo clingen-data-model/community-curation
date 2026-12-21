@@ -1,8 +1,11 @@
 <template>
     <div class="row justify-content-md-center">
         <div class="col-md-8">
-            <b-card>
-                <h2 slot="header">{{title}}</h2>
+            <div class="card">
+                <div class="card-header">
+                    <h2>{{title}}</h2>
+                </div>
+                <div class="card-body">
 
                         <slot></slot>
                         <div class="d-flex mt-2 pt-3 border-top" style="font-size: 1rem" v-show="signable">
@@ -24,11 +27,14 @@
                         </div>
 
 
-                <div slot="footer">
-                    <button class="btn btn-default" @click="cancelFormSubmission">Cancel</button>
-                    <button class="btn btn-primary" :disabled="!submitable" type="submit">Complete Attestation</button>
-                </div>        
-            </b-card>
+                </div>
+                <div class="card-footer">
+                    <div>
+                        <button class="btn btn-default" @click="cancelFormSubmission">Cancel</button>
+                        <button class="btn btn-primary" :disabled="!submitable" type="submit">Complete Attestation</button>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </template>

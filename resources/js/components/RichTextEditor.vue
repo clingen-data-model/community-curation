@@ -2,7 +2,7 @@
     <div>
         <ckeditor 
             :editor="editor" 
-            :value="editorData" 
+            :model-value="editorData"
             @input="handleInput" 
             :config="mergedConfig"
             @ready="prefill"
@@ -15,8 +15,10 @@ import ClassicEditor from '@ckeditor/ckeditor5-build-classic'
 import CKEditor from '@ckeditor/ckeditor5-vue';
 
 export default {
+    emits: ['input'],
     components: {
-        ckeditor: CKEditor.component
+        // The Vue 3 adapter uses native render/model APIs; keep our public value/input contract.
+        ckeditor: { ...CKEditor.component, compatConfig: { MODE: 3 } }
     },
     props: {
         value: {

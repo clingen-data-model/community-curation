@@ -17,7 +17,6 @@ use Laravel\Passport\Guards\TokenGuard;
 use Laravel\Passport\Http\Middleware\CreateFreshApiToken;
 use Laravel\Passport\Passport;
 use Laravel\Passport\PassportUserProvider;
-use Laravel\Passport\TokenRepository;
 use League\OAuth2\Server\ResourceServer;
 use Mockery;
 use Tests\CreatesApplication;
@@ -65,7 +64,6 @@ class Laravel11CompatibilityTest extends TestCase
             return new TokenGuard(
                 Mockery::mock(ResourceServer::class),
                 new PassportUserProvider($provider, 'users'),
-                Mockery::mock(TokenRepository::class),
                 Mockery::mock(ClientRepository::class),
                 $encrypter,
                 $request

@@ -8,7 +8,7 @@
             <tr v-for="(attestation, idx) in volunteer.attestations" :key="idx">
                 <td>{{attestation.aptitude.name}}</td>
                 <td>
-                    <span v-if="attestation.signed_at">{{attestation.signed_at | formatDate('YYYY-MM-DD')}}</span>
+                    <span v-if="attestation.signed_at">{{formatDate(attestation.signed_at, 'YYYY-MM-DD')}}</span>
                     <span class="text-muted" v-else>unsigned</span>
                 </td>
                 <td style="width: 8rem; text-align:right">
@@ -27,7 +27,9 @@
     </div>
 </template>
 <script>
+import { formatDate } from '../../../formatters';
     export default {
+    methods: { formatDate, },
 
         props: {
             volunteer: {

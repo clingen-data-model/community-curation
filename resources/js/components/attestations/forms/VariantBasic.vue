@@ -9,80 +9,100 @@
         </p>
         
         <question-block>
-            <div slot="question-text">
-                I have read the current ACMG/AMP sequence variant interpretation guidelines (Richard et al., 2015). *
-            </div>
-            <radio-group
-                slot="answer-block"
-                name="readGuidelines"
-                v-model="readGuidelines"
-                :options="[{label: 'Yes', value: 1}, {label: 'No', value: 0}]"
-            ></radio-group>
+            <template v-slot:question-text>
+                <div>
+                    I have read the current ACMG/AMP sequence variant interpretation guidelines (Richard et al., 2015). *
+                </div>
+            </template>
+            <template v-slot:answer-block>
+                <radio-group
+                    name="readGuidelines"
+                    v-model="readGuidelines"
+                    :options="[{label: 'Yes', value: 1}, {label: 'No', value: 0}]"
+                ></radio-group>
+            </template>
         </question-block>
 
         <question-block>
-            <div slot="question-text">
-                I have read the ClinGen General Sequence Variant Curation Process SOP. *
-            </div>
-            <radio-group
-                slot="answer-block"
-                name="readSOP"
-                v-model="readSOP"
-                :options="[{label: 'Yes', value: 1}, {label: 'No', value: 0}]"
-            ></radio-group>
+            <template v-slot:question-text>
+                <div>
+                    I have read the ClinGen General Sequence Variant Curation Process SOP. *
+                </div>
+            </template>
+            <template v-slot:answer-block>
+                <radio-group
+                    name="readSOP"
+                    v-model="readSOP"
+                    :options="[{label: 'Yes', value: 1}, {label: 'No', value: 0}]"
+                ></radio-group>
+            </template>
         </question-block>
 
         <question-block>
-            <div slot="question-text">
-                I have reviewed the SVI recommendations for the ACMG/AMP criteria. *
-            </div>
-            <radio-group
-                slot="answer-block"
-                name="reviewedSviRecommendations"
-                v-model="reviewedSviRecommendations"
-                :options="[{label: 'Yes', value: 1}, {label: 'No', value: 0}]"
-            ></radio-group>
+            <template v-slot:question-text>
+                <div>
+                    I have reviewed the SVI recommendations for the ACMG/AMP criteria. *
+                </div>
+            </template>
+            <template v-slot:answer-block>
+                <radio-group
+                    name="reviewedSviRecommendations"
+                    v-model="reviewedSviRecommendations"
+                    :options="[{label: 'Yes', value: 1}, {label: 'No', value: 0}]"
+                ></radio-group>
+            </template>
         </question-block>
 
         <question-block>
-            <div slot="question-text">
-                I have watched the training video on literature searching for variant curation. *
-            </div>
-            <radio-group
-                slot="answer-block"
-                name="watchedLiteratureTraining"
-                v-model="watchedLiteratureTraining"
-                :options="[{label: 'Yes', value: 1}, {label: 'No', value: 0}]"
-            ></radio-group>
+            <template v-slot:question-text>
+                <div>
+                    I have watched the training video on literature searching for variant curation. *
+                </div>
+            </template>
+            <template v-slot:answer-block>
+                <radio-group
+                    name="watchedLiteratureTraining"
+                    v-model="watchedLiteratureTraining"
+                    :options="[{label: 'Yes', value: 1}, {label: 'No', value: 0}]"
+                ></radio-group>
+            </template>
         </question-block>
 
         <question-block>
-            <div slot="question-text">
-                I have watched the training video on use of the ClinGen Allele Registry. *
-            </div>
-            <radio-group
-                slot="answer-block"
-                name="watchedAlleleVideo"
-                v-model="watchedAlleleVideo"
-                :options="[{label: 'Yes', value: 1}, {label: 'No', value: 0}]"
-            ></radio-group>
+            <template v-slot:question-text>
+                <div>
+                    I have watched the training video on use of the ClinGen Allele Registry. *
+                </div>
+            </template>
+            <template v-slot:answer-block>
+                <radio-group
+                    name="watchedAlleleVideo"
+                    v-model="watchedAlleleVideo"
+                    :options="[{label: 'Yes', value: 1}, {label: 'No', value: 0}]"
+                ></radio-group>
+            </template>
         </question-block>
 
         <question-block>
-            <div slot="question-text">
-               I have attended a live ClinGen Variant Curation Webex training session. *
-            </div>
-            <radio-group
-                slot="answer-block"
-                name="attendedTraining"
-                v-model="attendedTraining"
-                :options="[{label: 'Yes', value: 1}, {label: 'No', value: 0}]"
-            ></radio-group>
+            <template v-slot:question-text>
+                <div>
+                   I have attended a live ClinGen Variant Curation Webex training session. *
+                </div>
+            </template>
+            <template v-slot:answer-block>
+                <radio-group
+                    name="attendedTraining"
+                    v-model="attendedTraining"
+                    :options="[{label: 'Yes', value: 1}, {label: 'No', value: 0}]"
+                ></radio-group>
+            </template>
         </question-block>
 
-        <div slot="signature-text">
-            I, {{attestation.user.name}}, attest that as of {{today}} I have completed all the elements of ClinGen Variant Curation Training. *Please sign your name below (e.g., John Doe). *
-        </div>
+        <template v-slot:signature-text>
+            <div>
+                I, {{attestation.user.name}}, attest that as of {{today}} I have completed all the elements of ClinGen Variant Curation Training. *Please sign your name below (e.g., John Doe). *
+            </div>
+        </template>
     </attestation-form>
 </template>
 

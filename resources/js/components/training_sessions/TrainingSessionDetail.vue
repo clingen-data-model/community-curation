@@ -10,15 +10,15 @@
         <div class="card">
             <div class="card-header">
                 <div class="float-right">
-                    <b-dropdown size="sm" text="Add to Calendar" variant="primary" :disabled="loading">
-                        <b-dropdown-item 
+                    <action-dropdown size="sm" text="Add to Calendar" variant="primary" :disabled="loading">
+                        <li role="presentation"><a class="dropdown-item" role="menuitem"
                             v-for="(val, key) in trainingSession.calendar_links" :key="key"
                             :href="val" 
                             target="calendar-link"
-                        >{{key}}</b-dropdown-item>
-                        <b-dropdown-divider></b-dropdown-divider>
-                        <b-dropdown-item @click="showCalendarHelp = true"><small>Learn More</small></b-dropdown-item>
-                    </b-dropdown>
+                        >{{key}}</a></li>
+                        <li role="separator" class="dropdown-divider"></li>
+                        <li role="presentation"><button type="button" class="dropdown-item" role="menuitem" @click="showCalendarHelp = true"><small>Learn More</small></button></li>
+                    </action-dropdown>
                     <button class="btn btn-sm btn-primary" @click="showEdit = true" :disabled="loading">Edit</button>
                 </div>
                 <h3 class="m-0">
@@ -27,7 +27,7 @@
                     <span v-if="!loading">
                         {{trainingSession.topic.name}}
                         on
-                        {{trainingSession.starts_at | formatDate('YYYY-MM-DD \\at h:mm a')}}
+                        {{formatDate(trainingSession.starts_at, 'YYYY-MM-DD \\at h:mm a')}}
                     </span>
 
                     <span v-else>Loading...</span>
@@ -90,23 +90,23 @@
         <b-modal v-model="showCalendarHelp" title="How to add this training session to your calendar" hide-footer>
             <b-modal-body>
                 <dl>
-                    <dt class="text-primary" v-b-toggle.collapse-google><h5>Google, Yahoo, or web-based Outlook Calendar</h5></dt>
+                    <dt><h5><button type="button" class="btn btn-link p-0" aria-controls="collapse-google" :aria-expanded="googleHelpExpanded ? 'true' : 'false'" @click="googleHelpExpanded = !googleHelpExpanded">Google, Yahoo, or web-based Outlook Calendar</button></h5></dt>
                     <dl class="pl-3"> 
-                        <b-collapse visible id="collapse-google">
+                        <div id="collapse-google" class="collapse" :class="{show: googleHelpExpanded}">
                             Clicking on the link for your web-based calendar link will open your calendar in another tab/window and prompt your to save the event.
-                        </b-collapse>
+                        </div>
                     </dl>
 
-                    <dt class="text-primary" v-b-toggle.collapse-apple-outlook><h5>Apple or Outlook Calendar</h5></dt>
+                    <dt><h5><button type="button" class="btn btn-link p-0" aria-controls="collapse-apple-outlook" :aria-expanded="appleHelpExpanded ? 'true' : 'false'" @click="appleHelpExpanded = !appleHelpExpanded">Apple or Outlook Calendar</button></h5></dt>
                     <dl class="pl-3"> 
-                        <b-collapse visible id="collapse-apple-outlook">Clicking the link will download an .ics (iCalendar) standard file. Your operating system should open the file in the appropriate calendar application.</b-collapse>
+                        <div id="collapse-apple-outlook" class="collapse" :class="{show: appleHelpExpanded}">Clicking the link will download an .ics (iCalendar) standard file. Your operating system should open the file in the appropriate calendar application.</div>
                     </dl>
 
-                    <dt class="text-primary" v-b-toggle.collapse-other><h5>Other calendar apps</h5></dt>
+                    <dt><h5><button type="button" class="btn btn-link p-0" aria-controls="collapse-other" :aria-expanded="otherHelpExpanded ? 'true' : 'false'" @click="otherHelpExpanded = !otherHelpExpanded">Other calendar apps</button></h5></dt>
                     <dl class="pl-3">
-                        <b-collapse visible id="collapse-other">
+                        <div id="collapse-other" class="collapse" :class="{show: otherHelpExpanded}">
                             Most calendar apps support the open iCalendar format so you should  download and open the .ics file by clicking on 'Apple &amp; Outlook'
-                        </b-collapse>
+                        </div>
                     </dl>
                 </dl>
             </b-modal-body>
@@ -114,6 +114,8 @@
     </div>
 </template>
 <script>
+import ActionDropdown from '../ui/ActionDropdown';
+import { formatDate } from '../../formatters';
 import updateTrainingSession from '../../resources/training_sessions/update';
 import TrainingSessionForm from './TrainingSessionForm'
 import AttendeesManager from './AttendeesManager'
@@ -123,6 +125,7 @@ import TrainingSession from '../../entities/training_session'
 
 export default {
     components: {
+        ActionDropdown,
         TrainingSessionForm,
         AttendeesManager,
         InviteEmailPreview
@@ -142,6 +145,9 @@ export default {
             errors: {},
             show404: false,
             showCalendarHelp: false,
+            googleHelpExpanded: true,
+            appleHelpExpanded: true,
+            otherHelpExpanded: true,
             showEmailPreview: false,
             started: false,
             ended: false,
@@ -169,6 +175,7 @@ export default {
         }
     },
     methods: {
+        formatDate,
         updateSession(data) {
             this.errors = {};
             updateTrainingSession(this.trainingSession.id, data)

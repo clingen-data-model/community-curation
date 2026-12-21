@@ -2,22 +2,19 @@
 <phpunit
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   backupGlobals="false"
-  backupStaticAttributes="false"
+  backupStaticProperties="false"
   bootstrap="vendor/autoload.php"
   cacheResult="true"
   colors="true"
-  convertErrorsToExceptions="true"
-  convertNoticesToExceptions="true"
-  convertWarningsToExceptions="true"
   processIsolation="false"
   stopOnFailure="false"
-  xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.3/phpunit.xsd"
+  xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd"
 >
-  <coverage processUncoveredFiles="true">
+  <source>
     <include>
       <directory suffix=".php">./app</directory>
     </include>
-  </coverage>
+  </source>
   <testsuites>
     <testsuite name="Unit">
       <directory suffix="Test.php">./tests/Unit</directory>
@@ -30,9 +27,12 @@
     <server name="APP_ENV" value="testing"/>
     <server name="BCRYPT_ROUNDS" value="4"/>
     <server name="CACHE_DRIVER" value="array"/>
-    <server name="MAIL_DRIVER" value="array"/>
+    <server name="MAIL_MAILER" value="array" force="true"/>
     <server name="QUEUE_CONNECTION" value="sync"/>
     <server name="SESSION_DRIVER" value="array"/>
-    <env name="DB_CONNECTION" value="testing"/>
+    <server name="DB_CONNECTION" value="testing" force="true"/>
+    <server name="DATABASE_URL" value="" force="true"/>
+    <env name="DB_CONNECTION" value="testing" force="true"/>
+    <env name="DATABASE_URL" value="" force="true"/>
   </php>
 </phpunit>

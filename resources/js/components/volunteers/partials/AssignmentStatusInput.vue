@@ -20,6 +20,7 @@
     import getAllAssignmentStatuses from '../../../resources/assignments/get_all_assignment_statuses'
 
     export default {
+        emits: ['assignmentstatuschange'],
         components: {},
         props: {
             assignment: {

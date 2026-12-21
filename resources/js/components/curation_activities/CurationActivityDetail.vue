@@ -1,21 +1,23 @@
 <template>
-    <b-card>
-        <template v-slot:header>
+    <div class="card">
+        <div class="card-header">
             <div class="d-flex justify-content-between">
                 <h3 class="mb-0">
                     <a :href="`${groupUrl}`">{{groupType}}</a> - {{group.name}}
                 </h3>
             </div>
-        </template>
-        <section>
-            <header>
-                <h4>{{group.assignments.length}} Volunteers</h4>
-            </header>
+        </div>
+        <div class="card-body">
+            <section>
+                <header>
+                    <h4>{{group.assignments.length}} Volunteers</h4>
+                </header>
 
-            <group-volunteer-info :assignments="group.assignments"></group-volunteer-info>
+                <group-volunteer-info :assignments="group.assignments"></group-volunteer-info>
 
-        </section>
-    </b-card>
+            </section>
+        </div>
+    </div>
 </template>
 
 <script>

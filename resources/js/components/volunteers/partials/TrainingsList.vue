@@ -8,7 +8,7 @@
             <tr v-for="(userAptitude, idx) in trainings" :key="idx">
                 <td>{{userAptitude.aptitude.name}}</td>
                 <td>
-                    <span v-if="userAptitude.trained_at">{{userAptitude.trained_at | formatDate('YYYY-MM-DD')}}</span>
+                    <span v-if="userAptitude.trained_at">{{formatDate(userAptitude.trained_at, 'YYYY-MM-DD')}}</span>
                     <span class="text-muted" v-else>incomplete</span>
                 </td>
             </tr>
@@ -24,6 +24,7 @@
     </div>
 </template>
 <script>
+import { formatDate } from '../../../formatters';
 export default {
     props: {
         volunteer: {
@@ -37,6 +38,7 @@ export default {
         }
     },
     methods: {
+        formatDate,
 
     }
 }

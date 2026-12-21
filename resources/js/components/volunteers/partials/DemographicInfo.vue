@@ -20,78 +20,104 @@
             title="Demographic Questions"
         >
             <question-block v-if="showSelfDesc">
-                <div slot="question-text">
-                    <strong>How would you best describe yourself?</strong>
-                </div>
-                <div slot="answer-block">
-                    <b-form-radio-group stacked class="pl-2">
-                        <b-form-radio v-for="option in selfDescriptions" v-model="selfDesc" :value="option.id" :key="option.id">
-                            {{option.name}}
-                        </b-form-radio>
-                        <div class="form-inline">
-                            <b-form-radio v-model="selfDesc" value="100">
-                                Other
-                            </b-form-radio>
-                            &nbsp;
-                            <b-form-input v-if="selfDesc == 100" v-model="selfDescOther" placeholder="details"></b-form-input>
+                <template v-slot:question-text>
+                    <div>
+                        <strong>How would you best describe yourself?</strong>
+                    </div>
+                </template>
+                <template v-slot:answer-block>
+                    <div>
+                        <div class="bv-no-focus-ring pl-2" role="radiogroup" tabindex="-1" :id="selfDescRadioId">
+                            <div class="custom-control custom-radio" v-for="(option, index) in selfDescriptions" :key="option.id">
+                                <input type="radio" class="custom-control-input" :id="`${selfDescRadioId}-${index}`"
+                                    :name="selfDescRadioId" v-model="selfDesc" :value="option.id">
+                                <label class="custom-control-label" :for="`${selfDescRadioId}-${index}`">{{option.name}}</label>
+                            </div>
+                            <div class="form-inline">
+                                <div class="custom-control custom-radio">
+                                    <input type="radio" class="custom-control-input" :id="`${selfDescRadioId}-other`"
+                                        :name="selfDescRadioId" v-model="selfDesc" value="100">
+                                    <label class="custom-control-label" :for="`${selfDescRadioId}-other`">Other</label>
+                                </div>
+                                &nbsp;
+                                <text-input v-if="selfDesc == 100" v-model="selfDescOther" placeholder="details"></text-input>
+                            </div>
                         </div>
-                    </b-form-radio-group>                    
-                </div>
+                    </div>
+                </template>
             </question-block>
 
             <question-block v-if="showEducation">
-                <div slot="question-text">
-                    <strong>What is your highest level of education?</strong>
-                </div>
-                <div slot="answer-block">
-                    <b-form-radio-group stacked class="pl-2">
-                        <b-form-radio v-for="(label, id) in educationLevels" v-model="education" :value="id" :key="id">
-                            {{label}}
-                        </b-form-radio>
-                        <div class="form-inline">
-                            <b-form-radio v-model="education" value="100">
-                                Other
-                            </b-form-radio>
-                            &nbsp;
-                            <b-form-input v-if="education == 100" v-model="educationOther" placeholder="details"></b-form-input>
+                <template v-slot:question-text>
+                    <div>
+                        <strong>What is your highest level of education?</strong>
+                    </div>
+                </template>
+                <template v-slot:answer-block>
+                    <div>
+                        <div class="bv-no-focus-ring pl-2" role="radiogroup" tabindex="-1" :id="educationRadioId">
+                            <div class="custom-control custom-radio" v-for="(label, id) in educationLevels" :key="id">
+                                <input type="radio" class="custom-control-input" :id="`${educationRadioId}-${id}`"
+                                    :name="educationRadioId" v-model="education" :value="id">
+                                <label class="custom-control-label" :for="`${educationRadioId}-${id}`">{{label}}</label>
+                            </div>
+                            <div class="form-inline">
+                                <div class="custom-control custom-radio">
+                                    <input type="radio" class="custom-control-input" :id="`${educationRadioId}-other`"
+                                        :name="educationRadioId" v-model="education" value="100">
+                                    <label class="custom-control-label" :for="`${educationRadioId}-other`">Other</label>
+                                </div>
+                                &nbsp;
+                                <text-input v-if="education == 100" v-model="educationOther" placeholder="details"></text-input>
+                            </div>
                         </div>
-                    </b-form-radio-group>
-                </div>
+                    </div>
+                </template>
             </question-block>
 
             <question-block v-if="showRace">
-                <div slot="question-text">
-                    <strong>What is your race/ethnicity?</strong>
-                    <small v-b-toggle.race-ethnicity-info>More info about this question</small>
-                    <b-collapse id="race-ethnicity-info">
-                        <div class="alert alert-info">
-                            <h5>Why are we asking this question?</h5>
-                            <p>
-                                ClinGen strives to be a diverse and inclusive organization. 
-                                We're asking you about your race and ethnicity so that we can evaluate our efforts to include people with various racial and ethnic identities.
-                            </p>
+                <template v-slot:question-text>
+                    <div>
+                        <strong>What is your race/ethnicity?</strong>
+                        <button type="button" class="btn btn-link btn-sm p-0" aria-controls="race-ethnicity-info" :aria-expanded="raceInfoExpanded ? 'true' : 'false'" @click="raceInfoExpanded = !raceInfoExpanded">More info about this question</button>
+                        <div id="race-ethnicity-info" class="collapse" :class="{show: raceInfoExpanded}">
+                            <div class="alert alert-info">
+                                <h5>Why are we asking this question?</h5>
+                                <p>
+                                    ClinGen strives to be a diverse and inclusive organization.
+                                    We're asking you about your race and ethnicity so that we can evaluate our efforts to include people with various racial and ethnic identities.
+                                </p>
 
-                            <h5>About the options</h5>
-                            <p>
-                                ClinGen is a National Institutes of Health (NIH)-funded organization. The options below come from the NIH 
-                                <a target="nih" href="https://grants.nih.gov/grants/guide/notice-files/not-od-15-089.html">Racial and Ethnic Categories and Definitions for NIH Diversity Programs and for Other Reporting Purposes</a>.
-                                We understand that these options do not capture the diversity of racial and ethnic identities in the US, let alone around the world. Please choose the options that best describes you.
-                            </p>
-                    </div>
-                    </b-collapse>
-                </div>
-                <div slot="answer-block">
-                    <b-form-checkbox-group stacked class="pl-2">
-                        <b-form-checkbox v-model="race" :value="option" v-for="option in races" :key="option">
-                            {{option}}
-                        </b-form-checkbox>
-                        <div class="form-inline">
-                            <b-form-checkbox v-model="race" :value="100">Other</b-form-checkbox>
-                            &nbsp;
-                            <b-form-input v-model="raceOther" v-if="race !== null && race.indexOf(100) > -1"></b-form-input>
+                                <h5>About the options</h5>
+                                <p>
+                                    ClinGen is a National Institutes of Health (NIH)-funded organization. The options below come from the NIH
+                                    <a target="nih" href="https://grants.nih.gov/grants/guide/notice-files/not-od-15-089.html">Racial and Ethnic Categories and Definitions for NIH Diversity Programs and for Other Reporting Purposes</a>.
+                                    We understand that these options do not capture the diversity of racial and ethnic identities in the US, let alone around the world. Please choose the options that best describes you.
+                                </p>
                         </div>
-                    </b-form-checkbox-group>
-                </div>
+                        </div>
+                    </div>
+                </template>
+                <template v-slot:answer-block>
+                    <div>
+                        <div class="bv-no-focus-ring pl-2" role="group" tabindex="-1" :id="raceCheckboxId">
+                            <div class="custom-control custom-checkbox" v-for="(option, index) in races" :key="option">
+                                <input type="checkbox" class="custom-control-input" :id="`${raceCheckboxId}-${index}`"
+                                    :name="raceCheckboxId" v-model="raceSelection" :value="option">
+                                <label class="custom-control-label" :for="`${raceCheckboxId}-${index}`">{{option}}</label>
+                            </div>
+                            <div class="form-inline">
+                                <div class="custom-control custom-checkbox">
+                                    <input type="checkbox" class="custom-control-input" :id="`${raceCheckboxId}-other`"
+                                        :name="raceCheckboxId" v-model="raceSelection" :value="100">
+                                    <label class="custom-control-label" :for="`${raceCheckboxId}-other`">Other</label>
+                                </div>
+                                &nbsp;
+                                <text-input v-model="raceOther" v-if="race !== null && race.indexOf(100) > -1"></text-input>
+                            </div>
+                        </div>
+                    </div>
+                </template>
             </question-block>
 
             <div>
@@ -102,10 +128,21 @@
     </div>
 </template>
 <script>
+import TextInput from '../../ui/TextInput';
+import { useId } from 'vue'
 import {mapMutations, mapGetters, mapActions} from 'vuex'
 import updateUserPreference from '../../../resources/users/update_user_preference'
 
 export default {
+    components: { TextInput },
+    emits: ['responded', 'updated'],
+    setup() {
+        return {
+            raceCheckboxId: useId(),
+            selfDescRadioId: useId(),
+            educationRadioId: useId()
+        };
+    },
     props: {
         volunteer: {
             type: Object,
@@ -115,6 +152,7 @@ export default {
     data() {
         return {
             formVisible: false,
+            raceInfoExpanded: false,
             selfDesc: null,
             selfDescOther: null,
             selfDescriptions: null, // comes from server
@@ -144,6 +182,11 @@ export default {
         }
     },
     computed: {
+        // Keep untouched answers null while native checkboxes always bind to an array.
+        raceSelection: {
+            get() { return this.race === null ? [] : this.race; },
+            set(value) { this.race = value; }
+        },
         ...mapGetters({
             user: 'getUser'
         }),

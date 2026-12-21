@@ -3,9 +3,12 @@
         <button 
             class="btn btn-light border float-right mr-2"
             :class="'btn-'+buttonSize"
+            type="button"
+            :aria-label="expanded ? 'Collapse footer' : 'Expand footer'"
+            :aria-expanded="expanded ? 'true' : 'false'"
             @click="expanded = !expanded"
         >
-            <b-icon :icon="icon"></b-icon
+            <app-icon :name="icon"></app-icon
         ></button>
         <div class="container" v-if="expanded">
             <slot></slot>
@@ -13,7 +16,9 @@
     </div>
 </template>
 <script>
+import AppIcon from './ui/Icon';
 export default {
+    components: { AppIcon },
     props: {
         
     },

@@ -1,8 +1,8 @@
 <template>
         <div class="card p-3">
             <h4>
-                {{(volunteer.volunteer_type.name || 'loading...') | ucfirst }} Volunteer
-                    - <b-badge>{{volunteer.volunteer_status.name}}</b-badge>
+                {{ucfirst((volunteer.volunteer_type.name || 'loading...'))}} Volunteer
+                    - <span class="badge badge-secondary">{{volunteer.volunteer_status.name}}</span>
             </h4>
             <div v-if="!hasAssignments">
                 <only-volunteer class="text-muted">
@@ -32,7 +32,7 @@
                         <tr v-for="asn in volunteer.assignments" :key="asn.id">
                             <td>
                                 <strong>{{asn.assignable.name}}</strong>
-                                <b-badge>{{asn.status.name}}</b-badge>
+                                <span class="badge badge-secondary">{{asn.status.name}}</span>
                                 <div v-if="asn.user_aptitudes.granted().secondary().length > 0">
                                     <small>
                                         <ul class="list-unstyled ml-2 mt-0">
@@ -69,11 +69,13 @@
 </template>
 
 <script>
+import { ucfirst } from '../../../formatters';
     import AssignmentStatusForm from './AssignmentStatusForm';
     import UserAptitudeCollection from '../../../collections/user_aptitude_collection'
     import AssignmentSummaryColumn from '../assignments/AssignmentSummaryColumn'
 
     export default {
+        emits: ['updatevolunteer'],
         components: {
             AssignmentStatusForm,
             AssignmentSummaryColumn
@@ -106,6 +108,7 @@
             }
         },
         methods: {
+            ucfirst,
             assignmentIsRetired(assignment) {
                 return assignment.assignment_status_id == this.$store.state.configs.project.assignmentStatuses.retired;
             },

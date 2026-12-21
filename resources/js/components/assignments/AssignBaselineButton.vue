@@ -13,6 +13,7 @@
     import getBaselineActivities from '../../resources/curation_activities/getBaselineActivities'
 
     export default {
+        emits: ['assigned', 'giveGeneticEvidence'],
         props: {
             volunteer: {
                 type: Object,

@@ -19,6 +19,7 @@
 
 <script>
     export default {
+        emits: ['updatestatus'],
         props: {
             volunteer: {
                 required: true,

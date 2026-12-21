@@ -25,6 +25,7 @@
     import getAllCurationActivities from '../../resources/curation_activities/get_all_curation_activities'
 
     export default {
+        emits: ['activity_selected'],
         props: {
             volunteer: {
                 type: Object,

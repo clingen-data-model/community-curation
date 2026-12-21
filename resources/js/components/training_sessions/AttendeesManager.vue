@@ -16,7 +16,7 @@
                 </h5>
                 <div class="d-flex align-items-start">
                     <div class=" mr-2 mb-2 pr-2 border-right">
-                        <b-form-input type="text" v-model="trainableFilter" class="form-control form-control-sm mr-1" placeholder="search first or last" debounce="250"></b-form-input>
+                        <text-input type="text" v-model="trainableFilter" class="form-control form-control-sm mr-1" placeholder="search first or last" debounce="250"></text-input>
                         <button @click="showInactiveTrainables = !showInactiveTrainables" class="btn btn-xs btn-default">
                             {{showInactiveTrainables ? 'Hide' : 'Show'}} inactive volunteers
                         </button>
@@ -66,12 +66,11 @@
                         v-if="item.training_sessions_count > 0"
                         :id="`attendence-warning-${item.id}`"
                     >
-                        <b-icon 
-                            icon="exclamation-triangle-fill" 
-                            style="color: #ffc107!important"
-                            class="cursor-pointer"
-                            @click.stop="showUpdateStatus = true; currentVolunteer = item"
-                        ></b-icon>
+                        <button type="button" class="btn p-0 border-0" aria-label="Update volunteer status"
+                            style="background: transparent; font-size: inherit; line-height: inherit"
+                            @click.stop="showUpdateStatus = true; currentVolunteer = item">
+                            <app-icon name="exclamation-triangle-fill" style="color: #ffc107!important" class="cursor-pointer"></app-icon>
+                        </button>
                         <b-popover :target="`attendence-warning-${item.id}`" triggers="hover">
                             {{item.training_sessions_count}} previous
                             invite{{item.training_sessions_count > 1 ? `s` : ''}} 
@@ -79,10 +78,10 @@
                         </b-popover>
                     </span>
                     <span v-if="item.already_clingen_member" :id="`already-clingen-member-${item.id}`">
-                        <b-icon 
-                            icon="person-badge-fill" 
+                        <app-icon
+                            name="person-badge-fill" label="Already a ClinGen member"
                             style="color: SteelBlue!important" 
-                        ></b-icon>
+                        ></app-icon>
                         <b-popover :target="`already-clingen-member-${item.id}`" triggers="hover">
                             <strong>Already a ClinGen member of:</strong>
                             <ul class="mb-0">
@@ -122,7 +121,7 @@
                 </tr>
                 <tr v-for="vol in previouslyInvited" :key="vol.id">
                     <td>{{vol.name}}</td>
-                    <td>{{vol.assignments[0].date_assigned | formatDate('YYYY-MM-DD')}}</td>
+                    <td>{{formatDate(vol.assignments[0].date_assigned, 'YYYY-MM-DD')}}</td>
                     <td>{{vol.training_sessions_count}}</td>
                     <td>
                         <status-badge :assignment="vol.assignments[0]"
@@ -135,6 +134,9 @@
     </div>
 </template>
 <script>
+import AppIcon from '../ui/Icon';
+import TextInput from '../ui/TextInput';
+import { formatDate } from '../../formatters';
 import moment from 'moment'
 import InvitedAttendees from './InvitedAttendees'
 import inviteAttendees from '../../resources/training_sessions/attendees/invite'
@@ -147,6 +149,8 @@ import AttendeeEmailForm from './AttendeeEmailForm'
 
 export default {
     components: {
+        AppIcon,
+        TextInput,
         AttendeeEmailForm,
         InvitedAttendees,
         StatusBadge,
@@ -195,7 +199,7 @@ export default {
                     sortable: true,
                     formatter: (value, key, item) => {
                         if (item.assignments[0]) {
-                            return this.$root.$options.filters.formatDate(item.assignments[0].date_assigned, 'YYYY-MM-DD')
+                            return formatDate(item.assignments[0].date_assigned, 'YYYY-MM-DD')
                         } else {
                             console.info('missing assignments',item)
                         }
@@ -259,6 +263,7 @@ export default {
         }
     },
     methods: {
+        formatDate,
         ...mapMutations('messages', [
             'addInfo'
         ]),

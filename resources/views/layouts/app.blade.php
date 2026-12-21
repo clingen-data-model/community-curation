@@ -52,7 +52,7 @@
     @stack('styles')
 </head>
 <body>
-    <div id="app" :class="{loading: loading}">
+    <div id="app" data-loading-root>
         @if(config('app.env') == 'demo')
         <demo-warning></demo-warning>
         @endif
@@ -147,7 +147,7 @@
                 @if(\Auth::user() && (\Auth::user()->hasRole('programmer') || \Auth::user()->isImpersonated() && \Auth::user()->impersonatedBy->hasRole('programmer')))
                 <div class="mt-3 border-top pt-3 d-flex flex-row-reverse">
                     <button class="btn btn-xs btn-light border" v-on:click="refreshUser">
-                        <b-icon icon="arrow-clockwise"></b-icon>
+                        <app-icon name="arrow-clockwise"></app-icon>
                         Refresh session user
                     </button>
                 </div>

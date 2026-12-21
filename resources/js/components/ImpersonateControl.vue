@@ -38,6 +38,7 @@ import getImpersonatableUsers from '../resources/users/get_impersonable_users'
 import impersonateUser from '../resources/users/impersonate_user'
 
 export default {
+    emits: ['impersonated'],
     props: {
         
     },

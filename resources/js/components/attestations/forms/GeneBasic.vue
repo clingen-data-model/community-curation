@@ -14,13 +14,15 @@
             value="question.value"
             :name="question.name"
             :required="question.required"
-            @input="$set(question, 'value', $event);"
+            @input="question.value = $event;"
         >
         </attestation-question>
 
-        <div slot="signature-text">
-            I, {{attestation.user.name}}, attest that as of {{today}} I have completed all the elements of the Gene Disease Validity Training. *
-        </div>
+        <template v-slot:signature-text>
+            <div>
+                I, {{attestation.user.name}}, attest that as of {{today}} I have completed all the elements of the Gene Disease Validity Training. *
+            </div>
+        </template>
     </attestation-form>
 </template>
 

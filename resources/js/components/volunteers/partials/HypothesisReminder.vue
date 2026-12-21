@@ -14,6 +14,7 @@
 import HypothesisLink from '../../HypothesisLink'
 
 export default {
+    emits: ['share_hypothesis'],
     components: {
          HypothesisLink
     },

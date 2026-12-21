@@ -162,6 +162,7 @@
 
 
     export default {
+        emits: ['saved'],
         props: {
             volunteer: {
                 type: Object,
